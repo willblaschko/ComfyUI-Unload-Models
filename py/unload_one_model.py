@@ -23,6 +23,12 @@ class UnloadOneModelNode:
     def VALIDATE_INPUTS(s, **kwargs):
         return True
 
+    @classmethod
+    def IS_CHANGED(s, **kwargs):
+        # NaN never equals itself, so ComfyUI never serves this node from its cache: the unload runs on every queue,
+        # even when the input (e.g. LoadImage's output) is unchanged. Nodes after it re-run too. (#4)
+        return float("nan")
+
     RETURN_TYPES = (any, )
     FUNCTION = "route"
     CATEGORY = "Unload Modules"

@@ -219,7 +219,7 @@ async def download_to_file(url, destination, update_callback=None, is_ext_subpat
     if is_ext_subpath:
         destination = get_ext_dir(destination)
     with open(destination, mode='wb') as f:
-        download(url, f, update_callback, session)
+        await download(url, f, update_callback, session)  # was never awaited, so nothing was written (#2)
 
 
 def wait_for_async(async_fn, loop=None):
