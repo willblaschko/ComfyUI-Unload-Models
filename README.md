@@ -32,15 +32,21 @@ This node allows you to delete any object from memory and clear the cache.
 
 ## Installation
 
-1. Clone the repository:
+1. Clone the repository into ComfyUI's `custom_nodes` folder:
     ```sh
-    git clone https://github.com/willblaschko/ComfyUI---Unload-Models
+    cd ComfyUI/custom_nodes
+    git clone https://github.com/willblaschko/ComfyUI-Unload-Models
     ```
-2. Navigate to the repository directory:
-    ```sh
-    cd comfyui-model-memory-management
-    ```
-3. Follow the instructions to integrate the nodes into your ComfyUI environment.
+2. Restart ComfyUI. The nodes appear under "Unload Modules".
+
+The nodes always run when the prompt is queued, even if their input is unchanged (ComfyUI would otherwise skip them as cached), so nodes after them run again too.
+
+## Tests
+
+```sh
+python3 -m pytest --import-mode=importlib --rootdir=tests tests/
+```
+ComfyUI and torch are stubbed, so the tests run without a ComfyUI install.
 
 ## Usage
 
